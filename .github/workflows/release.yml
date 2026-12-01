@@ -1,0 +1,171 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to release (e.g. 0.1.1)
+        required: true
+        type: string
+      snapshot:
+        description: Build a snapshot without bumping, tagging, or publishing
+        type: boolean
+
+permissions: {}
+
+concurrency:
+  group: release-${{ inputs.snapshot && format('snapshot-{0}', github.ref) || 'publish' }}
+  cancel-in-progress: ${{ inputs.snapshot == true }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      checks: read
+    outputs:
+      skip: ${{ steps.release.outputs.skip }}
+      version: ${{ steps.release.outputs.version }}
+      sha: ${{ steps.tag.outputs.sha || steps.release.outputs.sha }}
+    steps:
+      - uses: Sn0wo2/actions/release-prepare@v1
+        id: release
+        with:
+          version: ${{ inputs.version || github.ref_name }}
+          snapshot: ${{ inputs.snapshot }}
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+
+      - &setup_bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - name: Sync package version
+        id: sync
+        if: &bump ${{ !inputs.snapshot && steps.release.outputs.skip != 'true' }}
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          npm pkg set "version=$VERSION"
+          bun install
+          if ! git diff --quiet -- package.json bun.lock; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: Sn0wo2/actions/reuse-ci@v1
+        id: ci
+        if: >-
+          github.event_name == 'push' && steps.release.outputs.skip != 'true' &&
+          steps.sync.outputs.changed != 'true'
+        timeout-minutes: 15
+
+      - name: Check the release candidate
+        if: steps.release.outputs.skip != 'true' && steps.ci.outputs.reused != 'true'
+        run: |
+          bun install --frozen-lockfile
+          bun run ci
+
+      - uses: Sn0wo2/actions/release-tag@v1
+        id: tag
+        if: *bump
+        with:
+          version: ${{ steps.release.outputs.version }}
+          paths: package.json bun.lock
+
+  snapshot:
+    needs: prepare
+    if: inputs.snapshot
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - &checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.prepare.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - *setup_bun
+
+      - &install
+        run: bun install --frozen-lockfile
+
+      - uses: Sn0wo2/actions/goreleaser-setup@v1
+        with:
+          chocolatey: false
+
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          args: release --clean --snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: v${{ needs.prepare.outputs.version }}
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: release-snapshot
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*checksums.txt
+            dist/artifacts.json
+            dist/metadata.json
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    needs: prepare
+    if: ${{ !inputs.snapshot && needs.prepare.outputs.skip != 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+      id-token: write
+    steps:
+      - *checkout
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .node-version
+          registry-url: https://registry.npmjs.org
+
+      - *setup_bun
+
+      - *install
+
+      - name: Update npm for trusted publishing
+        run: npm install --global npm@latest
+
+      - name: Publish npm package
+        env:
+          VERSION: ${{ needs.prepare.outputs.version }}
+        run: |
+          package_name=$(node -p "require('./package.json').name")
+          if npm view "$package_name@$VERSION" version >/dev/null 2>&1; then
+            echo "Package $package_name@$VERSION is already published; skipping."
+          else
+            dist_tag=latest
+            if [[ ${VERSION%%+*} == *-* ]]; then dist_tag=next; fi
+            bun run build
+            npm publish --access public --tag "$dist_tag"
+          fi
+
+      - uses: Sn0wo2/actions/goreleaser-setup@v1
+        with:
+          chocolatey: false
+          login: true
+
+      - uses: goreleaser/goreleaser-action@v7
+        with:
+          args: release --clean --skip=validate
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GORELEASER_CURRENT_TAG: v${{ needs.prepare.outputs.version }}

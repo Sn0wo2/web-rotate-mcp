@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!package.json
+!bun.lock
+!bunfig.toml
+!LICENSE
+!build/
+!build/**

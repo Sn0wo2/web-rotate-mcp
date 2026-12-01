@@ -30,7 +30,6 @@
         "scrapfly-sdk": "~2.0.0",
         "trafilatura": "^0.2.0",
         "turndown": "^7.2.5",
-        "web-rotate-core": "^0.3.1",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -39,6 +38,7 @@
         "@types/html-to-text": "^9.0.4",
         "@types/turndown": "^5.0.6",
         "typescript": "^7.0.2",
+        "web-rotate-core": "^0.3.1",
       },
     },
   },
@@ -597,7 +597,7 @@
 
     "verror": ["verror@1.10.0", "", { "dependencies": { "assert-plus": "^1.0.0", "core-util-is": "1.0.2", "extsprintf": "^1.2.0" } }, "sha512-ZZKSmDAEFOijERBLkmYfJ+vmk3w+7hOLYDNkRCuRuMJGEmqYNCNLyBBFwWKVMhfwaEF3WOd0Zlw86U/WC/+nYw=="],
 
-    "web-rotate-core": ["web-rotate-core@0.3.1", "", { "dependencies": { "es-toolkit": "^1.53.2", "file-type": "^22.3.0", "lru-cache": "^11.5.3", "p-map": "^7.1.1", "zod": "^4.6.7" }, "peerDependencies": { "@ai-sdk/anthropic": "^4.0.97", "@ai-sdk/google": "^4.0.112", "@ai-sdk/openai": "^4.0.109", "@ai-sdk/xai": "^5.0.39", "@extractus/article-extractor": "^9.0.1", "@firecrawl/html-extractor": "^0.1.2", "@hyperbrowser/sdk": "^1.4.1", "@jocmp/mercury-parser": "^3.1.2", "@modelcontextprotocol/sdk": "^1.32.2", "@mozilla/readability": "^0.6.0", "@truto/turndown-plugin-gfm": "^1.0.7", "ai": "^7.0.163", "defuddle": "~0.19.6", "duck-duck-scrape": "^2.2.7", "eventsource-parser": "^4.1.3", "exa-js": "^2.27.0", "fast-xml-parser": "^5.12.0", "google-sr": "^6.0.0", "html-to-text": "^10.0.1", "keenable": "~0.1.4", "linkedom": "~0.18.15", "marked": "^18.1.3", "scrapfly-sdk": "~0.12.0", "trafilatura": "^0.2.0", "turndown": "^7.2.5" }, "optionalPeers": ["@ai-sdk/anthropic", "@ai-sdk/google", "@ai-sdk/openai", "@ai-sdk/xai", "@extractus/article-extractor", "@firecrawl/html-extractor", "@hyperbrowser/sdk", "@jocmp/mercury-parser", "@modelcontextprotocol/sdk", "@mozilla/readability", "@truto/turndown-plugin-gfm", "ai", "defuddle", "duck-duck-scrape", "eventsource-parser", "exa-js", "fast-xml-parser", "google-sr", "html-to-text", "keenable", "linkedom", "marked", "scrapfly-sdk", "trafilatura", "turndown"] }, "sha512-L7Yu6IkczzMbNzDeCS1YK0NfwAzdp+FZYZCBUtbVlCvLBwZbKgT77nHj+HgKHBU+/gULX9R+0dFp6r9h18Frnw=="],
+    "web-rotate-core": ["web-rotate-core@0.3.3", "", { "dependencies": { "es-toolkit": "^1.53.2", "file-type": "^22.3.0", "lru-cache": "^11.5.3", "p-map": "^7.1.1", "zod": "^4.6.7" }, "peerDependencies": { "@ai-sdk/anthropic": "^4.0.97", "@ai-sdk/google": "^4.0.112", "@ai-sdk/openai": "^4.0.109", "@ai-sdk/xai": "^5.0.39", "@extractus/article-extractor": "^9.0.1", "@firecrawl/html-extractor": "^0.1.2", "@hyperbrowser/sdk": "^1.4.1", "@jocmp/mercury-parser": "^3.1.2", "@modelcontextprotocol/sdk": "^1.32.2", "@mozilla/readability": "^0.6.0", "@truto/turndown-plugin-gfm": "^1.0.7", "ai": "^7.0.163", "defuddle": "~0.19.6", "duck-duck-scrape": "^2.2.7", "eventsource-parser": "^4.1.3", "exa-js": "^2.27.0", "fast-xml-parser": "^5.12.0", "google-sr": "^6.0.0", "html-to-text": "^10.0.1", "keenable": "~0.1.4", "linkedom": "~0.18.15", "marked": "^18.1.3", "scrapfly-sdk": "~0.12.0", "trafilatura": "^0.2.0", "turndown": "^7.2.5" }, "optionalPeers": ["@ai-sdk/anthropic", "@ai-sdk/google", "@ai-sdk/openai", "@ai-sdk/xai", "@extractus/article-extractor", "@firecrawl/html-extractor", "@hyperbrowser/sdk", "@jocmp/mercury-parser", "@modelcontextprotocol/sdk", "@mozilla/readability", "@truto/turndown-plugin-gfm", "ai", "defuddle", "duck-duck-scrape", "eventsource-parser", "exa-js", "fast-xml-parser", "google-sr", "html-to-text", "keenable", "linkedom", "marked", "scrapfly-sdk", "trafilatura", "turndown"] }, "sha512-3RJgYLqwvtro9dkbMsScJzjugtJ/NYWzMKp+cM3S/KCURLa3SHXZQwAABP0X8rWh7RuD104+5hT3YqawVAI2Eg=="],
 
     "webidl-conversions": ["webidl-conversions@3.0.1", "", {}, "sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ=="],
 

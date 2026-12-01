@@ -3,21 +3,35 @@
   "version": "0.1.0",
   "description": "MCP server exposing websearch and webfetch tools backed by web-rotate-core provider rotation",
   "type": "module",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sn0wo2/web-rotate-mcp.git"
+  },
   "packageManager": "bun@1.4.5",
+  "engines": {
+    "node": ">=24"
+  },
   "bin": {
-    "web-rotate-mcp": "./src/index.ts"
+    "web-rotate-mcp": "./build/index.js"
   },
   "files": [
-    "src",
-    "README.md"
+    "build",
+    "LICENSE"
   ],
   "scripts": {
-    "start": "bun run src/index.ts",
-    "check": "tsc --noEmit",
+    "dev": "bun --watch src/index.ts",
+    "start": "node build/index.js",
     "lint": "biome check --error-on-warnings .",
     "lint:fix": "biome check --write --error-on-warnings .",
+    "check": "tsc --noEmit",
+    "test": "node --test",
+    "build": "bun -e \"await Bun.build({ entrypoints: ['src/index.ts'], outdir: 'build', target: 'node', format: 'esm', external: Object.keys((await Bun.file('package.json').json()).dependencies) })\"",
+    "clean": "node --input-type=module -e \"import { rmSync } from 'node:fs'; for (const path of ['build', 'dist']) rmSync(path, { recursive: true, force: true });\"",
     "security": "bun audit --registry=https://registry.npmjs.org",
-    "ci": "bun run lint && bun run check && bun run security"
+    "ci": "bun run lint && bun run check && bun run test && bun run build && bun run security",
+    "release": "goreleaser release --clean",
+    "release:dry": "goreleaser release --clean --snapshot"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.112",
@@ -45,7 +59,6 @@
     "scrapfly-sdk": "~2.0.0",
     "trafilatura": "^0.2.0",
     "turndown": "^7.2.5",
-    "web-rotate-core": "^0.3.1",
     "zod": "^4.6.7"
   },
   "overrides": {
@@ -59,6 +72,7 @@
     "@types/bun": "^1.4.5",
     "@types/html-to-text": "^9.0.4",
     "@types/turndown": "^5.0.6",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "web-rotate-core": "^0.3.1"
   }
 }

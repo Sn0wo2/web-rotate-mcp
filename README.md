@@ -14,8 +14,8 @@
 {
   "mcpServers": {
     "web-rotate": {
-      "command": "bun",
-      "args": ["x", "github:Sn0wo2/web-rotate-mcp"],
+      "command": "npx",
+      "args": ["-y", "web-rotate-mcp"],
       "env": {
         "TAVILY_API_KEY": "tvly-xxx",
         "WEB_ROTATE_CONFIG": "{\"timeoutMs\":60000,\"search\":{\"prefer\":\"keyless\",\"providers\":{\"tavily\":{\"keys\":\"{env:TAVILY_API_KEY}\"}}}}"
