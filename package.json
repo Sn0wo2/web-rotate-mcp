@@ -1,6 +1,6 @@
 {
   "name": "web-rotate-mcp",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "description": "MCP server exposing websearch and webfetch tools backed by web-rotate-core provider rotation",
   "type": "module",
   "license": "Apache-2.0",
