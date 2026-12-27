@@ -1,0 +1,14 @@
+allowBuilds:
+  esbuild: false
+blockExoticSubdeps: false
+overrides:
+  postman-request: '2.88.1-postman.53'
+  qs: '^6.17.1'
+  uuid: '^11.1.1'
+  zod: '^4.6.7'
+  '@jocmp/mercury-parser>difflib': github:postlight/difflib.js#32e8e38c7fcd935241b9baab71bb432fd9b166ed
+  parse5: ^8.1.1
+  domutils: 4.1.2
+  css-what: ^8.1.0
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch

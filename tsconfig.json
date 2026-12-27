@@ -1,16 +1,24 @@
 {
-  "extends": "./tsconfig.base.json",
-  "compilerOptions": {
-    "target": "ES2024",
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "lib": ["ES2024"],
-    "types": ["bun"],
-    "noEmit": true,
-    "verbatimModuleSyntax": true,
-    "allowImportingTsExtensions": true,
-    "resolveJsonModule": true,
-    "noPropertyAccessFromIndexSignature": false
-  },
-  "include": ["src/**/*.ts", "node_modules/web-rotate-core/src/types/*.d.ts"]
+	"compilerOptions": {
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"lib": ["ES2026", "DOM"],
+		"types": ["node"],
+		"verbatimModuleSyntax": true,
+		"erasableSyntaxOnly": true,
+		"noImplicitOverride": true,
+		"noImplicitReturns": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedIndexedAccess": true,
+		"noPropertyAccessFromIndexSignature": true,
+		"exactOptionalPropertyTypes": true,
+		"allowUnreachableCode": false,
+		"allowUnusedLabels": false,
+		"skipLibCheck": true
+	},
+	"include": ["src/**/*.ts", "vite.config.ts"]
 }

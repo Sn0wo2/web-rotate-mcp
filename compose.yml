@@ -1,0 +1,6 @@
+name: web-rotate-mcp
+
+services:
+  app:
+    image: ghcr.io/sn0wo2/web-rotate-mcp:${TAG:-latest}
+    stdin_open: true
